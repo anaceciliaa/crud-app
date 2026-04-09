@@ -37,17 +37,16 @@ function App() {
   const handleSubmit = async (newClientData) => {
     if (modalMode === 'add') {
       try {
-        const response = await axios.post('http://localhost:3000/api/clients', newClientData); // Replace with your actual API URL
-        console.log('Client added:', response.data); // Log the response
+        const response = await axios.post('http://localhost:3000/api/clients', newClientData);
+        console.log('Client added:', response.data); 
         setTableData((prevData) => [...prevData, response.data]);
-        // Optionally, update your state here to reflect the newly added client
         } catch (error) {
-            console.error('Error adding client:', error); // Log any errors
+            console.error('Error adding client:', error); 
         }
       console.log('modal mode Add');
 
     } else {
-      console.log('Updating client with ID:', clientData.id); // Log the ID being updated
+      console.log('Updating client with ID:', clientData.id); 
             try {
                 const response = await axios.put(`http://localhost:3000/api/clients/${clientData.id}`, newClientData);
                 console.log('Client updated:', response.data);
